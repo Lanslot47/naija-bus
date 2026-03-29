@@ -23,7 +23,7 @@ export interface Booking {
   email: string;
   phone: string;
   price: number;
-  status: 'pending' | 'confirmed' | 'cancelled';
+  status: 'valid' | 'used' | 'expired';
   createdAt: string;
 }
 

@@ -86,7 +86,7 @@ const Payment = () => {
       email: data.email,
       phone: data.phone,
       price: data.bus.price,
-      status: 'confirmed',
+      status: 'valid',
       createdAt: new Date().toISOString(),
     };
 
