@@ -9,7 +9,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SeatMap from '@/components/SeatMap';
-import { NIGERIAN_CITIES, generateBuses } from '@/lib/data';
+import { NIGERIAN_STATES, generateBuses } from '@/lib/data';
 import { Bus } from '@/lib/types';
 
 type Step = 'search' | 'select-bus' | 'select-seat' | 'passenger' | 'summary';
@@ -113,7 +113,7 @@ const Booking = () => {
                           <SelectValue placeholder="Select departure" />
                         </SelectTrigger>
                         <SelectContent>
-                          {NIGERIAN_CITIES.map(c => (
+                          {NIGERIAN_STATES.map(c => (
                             <SelectItem key={c} value={c}>{c}</SelectItem>
                           ))}
                         </SelectContent>
@@ -126,7 +126,7 @@ const Booking = () => {
                           <SelectValue placeholder="Select destination" />
                         </SelectTrigger>
                         <SelectContent>
-                          {NIGERIAN_CITIES.filter(c => c !== departure).map(c => (
+                          {NIGERIAN_STATES.filter(c => c !== departure).map(c => (
                             <SelectItem key={c} value={c}>{c}</SelectItem>
                           ))}
                         </SelectContent>
