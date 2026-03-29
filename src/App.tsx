@@ -7,6 +7,7 @@ import Home from "./pages/Home";
 import Booking from "./pages/Booking";
 import Payment from "./pages/Payment";
 import Confirmation from "./pages/Confirmation";
+import ValidateTicket from "./pages/ValidateTicket";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -22,6 +23,7 @@ const App = () => (
           <Route path="/booking" element={<Booking />} />
           <Route path="/payment" element={<Payment />} />
           <Route path="/confirmation" element={<Confirmation />} />
+          <Route path="/validate" element={<ValidateTicket />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
