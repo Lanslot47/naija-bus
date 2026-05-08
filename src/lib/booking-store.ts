@@ -1,11 +1,17 @@
 import { Booking } from './types';
+// const api = process.env.API
 
 const STORAGE_KEY = 'naija_bookings';
 
 export function saveBooking(booking: Booking): void {
-  const stored = getAllBookings();
-  stored.push(booking);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+  // try {
+    const stored = getAllBookings();
+    stored.push(booking);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+  // }
+  // catch (error) {
+    // console.log(error)
+  // }
 }
 
 export function getAllBookings(): Booking[] {
@@ -49,3 +55,4 @@ export function generateTicketId(): string {
   }
   return id;
 }
+// ncpa.cpl

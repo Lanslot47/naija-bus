@@ -15,7 +15,7 @@ export const NIGERIAN_STATES = [
   'Edo',
   'Ekiti',
   'Enugu',
-  'Federal Capital Territory (Abuja)',
+  'Abuja',
   'Gombe',
   'Imo',
   'Jigawa',
@@ -58,26 +58,24 @@ export function generateBuses(departure: string, destination: string): Bus[] {
   for (let i = 0; i < count; i++) {
     const hour = 6 + i * 3;
     const arrHour = hour + 4 + (i % 3);
-    const price = 8000 + (i * 2500) + ((seed.length * 137 + i * 53) % 5000);
+    const pricePerSeat = 8000 + (i * 2500);
     const totalSeats = 45;
+
     const takenCount = 5 + ((seed.length * 7 + i * 13) % 20);
-    const takenSeats = new Set<number>();
-    for (let t = 0; t < takenCount; t++) {
-      takenSeats.add(1 + ((seed.length * 3 + t * 7 + i * 11) % totalSeats));
-    }
-    const availableSeats = Array.from({ length: totalSeats }, (_, k) => k + 1)
-      .filter(s => !takenSeats.has(s));
+    const availableSeats = totalSeats - takenCount;
 
     buses.push({
-      id: `bus-${i}-${seed.length}`,
+      _id: `bus-${i}-${seed.length}`,
       name: BUS_COMPANIES[i % BUS_COMPANIES.length],
-      departure,
-      destination,
       departureTime: `${hour.toString().padStart(2, '0')}:00`,
       arrivalTime: `${arrHour.toString().padStart(2, '0')}:00`,
-      price,
       totalSeats,
       availableSeats,
+      pricePerSeat,
+      route: {
+        from: departure,
+        to: destination,
+      },
     });
   }
 

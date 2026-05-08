@@ -1,13 +1,15 @@
 export interface Bus {
-  id: string;
+  _id: string;
   name: string;
-  departure: string;
-  destination: string;
   departureTime: string;
   arrivalTime: string;
-  price: number;
   totalSeats: number;
-  availableSeats: number[];
+  availableSeats: number; // ✅ number (backend)
+  pricePerSeat: number;   // ✅ backend uses this
+  route: {
+    from: string;
+    to: string;
+  };
 }
 
 export interface Booking {
@@ -19,6 +21,7 @@ export interface Booking {
   arrivalTime: string;
   travelDate: string;
   seatNumber: number;
+  
   passengerName: string;
   email: string;
   phone: string;
