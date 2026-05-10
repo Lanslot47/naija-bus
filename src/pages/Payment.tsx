@@ -27,7 +27,7 @@ const apiUrl = import.meta.env.VITE_API;
 interface PaymentState {
   bus: Bus;
   seat: number;
-  date: string;
+  travelDate: string;
   passengerName: string;
   email: string;
   phone: string;
@@ -137,7 +137,7 @@ const Payment = () => {
                   </span>
 
                   <span className="font-medium text-foreground">
-                    {new Date(data.date).toLocaleDateString(
+                    {new Date(data.travelDate).toLocaleDateString(
                       'en-NG',
                       {
                         weekday: 'long',

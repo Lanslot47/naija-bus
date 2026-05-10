@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { CheckCircle2, Download, Bus } from 'lucide-react';
@@ -7,19 +7,56 @@ import { Card, CardContent } from '@/components/ui/card';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Booking } from '@/lib/types';
+import { useSearchParams } from 'react-router-dom';
 
 const Confirmation = () => {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const booking = location.state as Booking | null;
+const apiUrl = import.meta.env.VITE_API;
 
-  useEffect(() => {
-    if (!booking) {
-      navigate('/');
+const navigate = useNavigate();
+
+const [searchParams] = useSearchParams();
+
+const ref = searchParams.get('ref');
+
+const [booking, setBooking] = useState<Booking | null>(null);
+
+const [loading, setLoading] = useState(true);
+useEffect(() => {
+  if (!ref) {
+    navigate('/');
+    return;
+  }
+
+  const fetchBooking = async () => {
+    try {
+      const res = await fetch(
+        `${apiUrl}/payment/status/${ref}`
+      );
+
+      const data = await res.json();
+
+      if (!data.success) {
+        navigate('/payment-failed');
+        return;
+      }
+
+      setBooking(data.data.booking);
+
+    } catch (error) {
+      console.log(error);
+      navigate('/payment-failed');
+    } finally {
+      setLoading(false);
     }
-  }, [booking, navigate]);
+  };
 
-  if (!booking) return null;
+  fetchBooking();
+
+}, [ref, navigate]);
+
+ if (loading) {
+  return <div>Loading...</div>;
+}
 
   const qrData = JSON.stringify({
     ticketId: booking.ticketId,
