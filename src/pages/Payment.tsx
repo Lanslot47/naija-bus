@@ -55,33 +55,33 @@ const Payment = () => {
     '₦' + n.toLocaleString();
 
   const handleFlutterwavePayment = async () => {
-  try {
-    const res = await fetch(`${apiUrl}/payment/initialize`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        bookingId: data.bookingId,
-      }),
-    });
+    try {
+      const res = await fetch(`${apiUrl}/payment/initialize`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          bookingId: data.bookingId,
+        }),
+      });
 
-    const result = await res.json();
+      const result = await res.json();
 
-    console.log(result);
+      console.log(result);
 
-    if (!result.success) {
-      throw new Error(result.message);
+      if (!result.success) {
+        throw new Error(result.message);
+      }
+
+      // redirect to flutterwave
+      window.location.href = result.paymentLink;
+
+    } catch (error) {
+      console.log(error);
+      toast.error("Payment initialization failed");
     }
-
-    // redirect to flutterwave
-    window.location.href = result.paymentLink;
-
-  } catch (error) {
-    console.log(error);
-    toast.error("Payment initialization failed");
-  }
-};
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -137,7 +137,7 @@ const Payment = () => {
                   </span>
 
                   <span className="font-medium text-foreground">
-                    {new Date(data.travelDate).toLocaleDateString(
+                    {new Date(data.travelDate + "T00:00:00").toLocaleDateString(
                       'en-NG',
                       {
                         weekday: 'long',
@@ -180,8 +180,8 @@ const Payment = () => {
                 {loading
                   ? 'Redirecting...'
                   : `Pay ${formatPrice(
-                      data.bus.pricePerSeat
-                    )}`}
+                    data.bus.pricePerSeat
+                  )}`}
               </Button>
 
               <p className="text-center text-xs text-muted-foreground">
